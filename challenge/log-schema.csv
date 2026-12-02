@@ -1,0 +1,2 @@
+date,challenge_day,square,move,fuel,recover,session_type,session_done,floor_day,top_set,zone2_min,mobility_min,bedtime_hit,protein_g,steps,sleep_hours,readiness_1to5,recovery_pct,hrv_ms,rhr_bpm,weight,notes
+2026-01-01,1,green,yes,yes,yes,benchmark,yes,no,,,10,yes,,,,,,,,,example row

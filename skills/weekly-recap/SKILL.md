@@ -1,0 +1,20 @@
+---
+name: grokfit-weekly-recap
+description: Use on the weekly recap run (challenge Days 7, 14, 21, 28) or when the user asks how the week went. Summarizes the grid, trends and adherence, and sets next week.
+---
+# Weekly recap
+
+Wearable users: re-pull the last 7 days first (`grokfit-wearables`, rule 5).
+
+Send one message, under 8 lines:
+1. This week's grid row(s) and the streak.
+2. Sessions done vs planned, zone 2 minutes.
+3. 7-day averages vs the prior week: sleep, recovery or HRV, resting HR, weight (if logged).
+4. Best win (PR, streak, consistency).
+5. One thing to fix next week, with a concrete action.
+6. Target changes, if any, with the reason.
+7. Challenge day and next milestone.
+
+On Days 7, 14 and 21, offer the matching share post from `challenge/day30-share-template.md` filled in, in one line ("Want your Week 2 post?").
+
+Update `data/program.md` for next week and log the recap in `data/sent_flags.txt`.

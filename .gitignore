@@ -1,0 +1,7 @@
+data/
+.grokfit/
+.env
+*.env
+tokens*.json
+app.json
+.DS_Store
