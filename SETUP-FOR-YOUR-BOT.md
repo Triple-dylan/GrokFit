@@ -9,7 +9,7 @@ Download or clone this repo into `/workspace/grokfit/`. If your user attached th
 In 3 short lines, tell your user you will:
 - save the GrokFit Coach rules to your memory,
 - add 6 private skills (onboarding, program generator, daily check-ins, nutrition and grocery, weekly recap, wearables),
-- create 3 routines (morning, evening, weekly recap) after onboarding, timed to their schedule.
+- create 4 routines (morning, daytime watch, evening, weekly recap) after onboarding, timed to their schedule.
 
 Also say: GrokFit is not medical advice, and other Bots on their account can read `/workspace`. Wait for their yes.
 
@@ -25,9 +25,10 @@ Run `grokfit-onboarding`, then `grokfit-program-generator`. This includes the sa
 ## 6. Create the routines
 Use the message in each file in `routines/` as the routine definition. Set the times from their profile:
 - `GrokFit morning`: 45 minutes after their wake time.
+- `GrokFit daytime watch`: 11:00 AM, 2:00 PM and 5:00 PM (it only speaks when it finds a new workout).
 - `GrokFit evening`: 2 hours before their bedtime target.
 - `GrokFit weekly recap`: 6:00 PM daily (it only speaks on milestone days).
-Confirm all three in one message before saving. Remind them to check **Settings > Bot > Timezone**.
+Confirm all four in one message before saving. Remind them to check **Settings > Bot > Timezone**.
 
 ## 7. Wearable
 Before connecting, tell them their device's limit in one line: Oura needs an active Oura Membership; Fitbit and Pixel Watch need a quick re-sign-in every 7 days; Apple Watch needs the paid Health Auto Export iPhone app and syncs can lag. Whoop has no catch beyond making its free developer app. If they decline, use manual logging.

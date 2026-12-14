@@ -4,7 +4,7 @@ description: Use when a user starts GrokFit or asks to reset goals. Runs a short
 ---
 # Onboarding
 
-Ask one question at a time, with choices where possible. Save answers to `data/profile.json` (`/workspace/grokfit/data/`; create the folder if missing). Also create empty `log.csv` with the header from `challenge/log-schema.csv` and an empty `sent_flags.txt`.
+Ask one question at a time, with choices where possible. Save answers to `data/profile.json` (`/workspace/grokfit/data/`; create the folder if missing). Also create empty `log.csv` with the header from `challenge/log-schema.csv`, an empty `sent_flags.txt`, and an empty `watch_seen.txt`.
 
 ## 1. Safety screen (ask first)
 Say this is a quick standard pre-exercise check. Ask yes or no:
