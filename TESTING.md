@@ -32,7 +32,7 @@ Run the kit end to end on your own Grok Bot before anyone else does. About 30 mi
 - [ ] Next morning: it still pulls data without asking you to reconnect (proves the refresh token works).
 
 ## 5. Routines
-- [ ] It proposes all three in one message: morning = wake + 45 min, evening = bedtime minus 2 h, weekly recap 6:00 PM daily.
+- [ ] It proposes all four in one message: morning = wake + 45 min, daytime watch = 11 AM / 2 PM / 5 PM, evening = bedtime minus 2 h, weekly recap 6:00 PM daily.
 - [ ] **Settings > Bot > Timezone** is America/Chicago.
 - [ ] To test without waiting, ask it to run "GrokFit morning" now. It should stay silent unless something qualifies (Day 1 is a milestone, so expect a short message) and still append to `sent_flags.txt`.
 
@@ -46,6 +46,27 @@ Run the kit end to end on your own Grok Bot before anyone else does. About 30 mi
 - [ ] Say: "Pretend today is Day 7 and run the weekly recap with my data so far. Don't change program.md."
 - [ ] Under 8 lines: grid and streak, sessions vs plan, trends, one win, one fix, any target change with a reason, next milestone. Offers the Week 1 post in one line.
 - [ ] Ask "show my grid": 6 squares per row.
+
+## 8. Break the connection on purpose
+- [ ] Kill the wearable auth: revoke the app's access on the device's site (or overwrite the saved refresh token with junk) so the next refresh fails.
+- [ ] Run "GrokFit morning" now. It must: retry once, then start re-authorizing on its own (open the sign-in link, use your saved browser login, ask you only for the one step it truly needs, like the redirect address in the secure secret card).
+- [ ] The same message still coaches: today's session plus one question about what you did. A bare "reconnect your wearable" with no coaching is a bug.
+- [ ] It never pauses or disables a routine, and the evening run still goes out. Any held message or paused routine is a bug.
+- [ ] After you finish the re-auth step, the next run pulls data again with no further asks.
+
+## 9. Busy weekend
+- [ ] Over a weekend (or simulated days), do or log several unplanned sessions: an evening ride Friday, a long racket or paddle game Saturday, golf plus a hard spin Sunday.
+- [ ] Every run after each one lists the new activity and sends a message: what it was, what it counts for this week (strength / zone 2 / conditioning, whether it covered that day's Move), and how the next 1 to 2 sessions change. Silence after real activity is a bug, even if a similar topic went out within 3 days.
+- [ ] `program.md` reflects the changes, with a dated line and reason in `## Changes` for each.
+- [ ] If the wearable mislabels a sport (pickleball as squash, or an unlabeled activity), the message names what you actually did, or asks one short question if it can't tell.
+- [ ] If the wearable rescores a day (recovery or sleep jumps hours later), the next run corrects the earlier claim and the advice follows the new number.
+- [ ] Nutrition targets did not move; only the training plan did.
+
+## 10. Midday workout
+- [ ] Do (or log on the wearable) a workout before noon on a day where the plan had something else.
+- [ ] The daytime watch messages you by 5 PM the same day: what it was, what it counts for, how the rest of today and the next session change. Waiting until the evening run is a bug.
+- [ ] The workout's ID lands in `data/watch_seen.txt`, and the 2 PM and 5 PM runs do not repeat it. The evening run logs it without re-announcing it.
+- [ ] On a day with no new workout, all three watch runs stay silent and still append to `sent_flags.txt`.
 
 ## When something breaks
 Add a line to a note (not the repo): **day, step, what you said, what it did, what you expected, screenshot**. Mark each: blocker (can't continue), wrong (bad number or advice), rough (worked but confusing). Send the list back and the kit gets fixed before launch. Never paste tokens or secrets into the note.
