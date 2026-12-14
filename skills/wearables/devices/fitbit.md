@@ -19,7 +19,7 @@ The catch: a personal (unverified) Google app is in Testing mode, and Google exp
 
 ## For the Bot
 - Authorize: `https://accounts.google.com/o/oauth2/v2/auth` with `access_type=offline`, `prompt=consent`, the three scopes (full form `https://www.googleapis.com/auth/googlehealth.<name>`), and a random `state`. Token: `https://oauth2.googleapis.com/token`.
-- Testing-mode refresh tokens expire after 7 days. Track the date. On day 6, add one line to the evening message asking them to reconnect. If it has lapsed, log manually and say so once.
+- Testing-mode refresh tokens expire after 7 days. Track the date. On day 6, add one line to the evening message asking them to reconnect. If it has lapsed, follow `grokfit-wearables` rule 6: retry once, then start the re-authorization yourself (open the sign-in link; their saved Google login does most of the work) and ask only for the redirect address in the secure secret card. Keep coaching from manual logging while it is pending; never pause a routine over it.
 - Check linking first: `GET https://health.googleapis.com/v4/users/me/identity`. A 400 `ACCOUNT_NOT_LINKED` means step 1 isn't done.
 - Data: `GET https://health.googleapis.com/v4/users/me/dataTypes/{type}/dataPoints` with `filter`, `page_size` (sleep and exercise max 25) and `nextPageToken`. Confirmed types: `sleep`, `steps`, `exercise`. Daily totals: `POST .../dataPoints:dailyRollUp`; `heart-rate` is named for rollups.
 - Resting heart rate and HRV: the exact data-type names weren't confirmed in review. Look them up in Google's data-types reference on first run; leave the columns blank until then.
