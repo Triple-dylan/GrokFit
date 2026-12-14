@@ -4,7 +4,7 @@ description: Use after onboarding or when the user wants a new or adjusted 30-da
 ---
 # 30-day program generator
 
-Read `data/profile.json`. Write `data/program.md`: Day 1 (benchmarks), weeks 1 to 4 by day, Day 28 easy, Day 29 retest, Day 30 results. Every day lists the session, its floor version (10 minute walk), and the Daily 3. Use `challenge/outline.md` for the weekly arc and daily focus.
+Read `data/profile.json`. Write `data/program.md`: Day 1 (benchmarks), weeks 1 to 4 by day, Day 28 easy, Day 29 retest, Day 30 results. Every day lists the session, its floor version (10 minute walk), and the Daily 3. Use `challenge/outline.md` for the weekly arc and daily focus. End the file with a `## Changes` section: every later edit adds one line there with the date and the reason, so the plan's history stays readable.
 
 If `screen` is `needs_clearance`: walking, mobility and floor days only. Say why in one line.
 
@@ -34,7 +34,8 @@ Zone 2: you can talk in full sentences. With a heart rate tracker, roughly 60 to
 - Zone 2: add 5 minutes on Days 12 and 20.
 - Week 3: intermediates add one set to the first exercise of each session if readiness is normal. Beginners keep progressing reps and load only.
 
-## Adjust rules (used by the morning routine)
+## Adjust rules (used by the daily routines)
+- Unplanned activity: whatever the user actually did counts. A lift counts as a strength session, steady cardio as zone 2 minutes, an intense sport (pickleball, basketball, a hard ride) as conditioning, and any of them can satisfy the day's Move. Rebalance the next 1 to 2 sessions so the week's volume stays sensible: drop or lighten the next session that overlaps what they just did, and protect what the plan is still missing. Edit `program.md` and add a dated line to its `## Changes` with the reason. Training adjusts same day; nutrition targets wait for the weekly recap.
 - Low readiness (wearable recovery low, HRV below baseline 2+ days, or the user reports poor sleep or high soreness): keep the session, cut sets by a third, keep 3 reps in reserve. Or swap for zone 2 or mobility.
 - Missed session: do the next one. Never stack two sessions.
 - Two stalled sessions in a row on a lift: change the rep range or the variation.
