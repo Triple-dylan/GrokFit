@@ -40,8 +40,6 @@ Set up GrokFit from https://github.com/Triple-dylan/grokfit. Read SETUP-FOR-YOUR
 
 Your Bot downloads the kit, saves the skills, runs a short safety screen and a few questions, writes your 30-day plan, and creates its routines around your schedule. Day 1 is your benchmark test.
 
-<!-- TODO(Dylan): if you publish your GrokFit Bot as a public template, add: "Or open {template_link} and choose Import Bot." -->
-
 ### Manual setup (if your Bot can't open the repo)
 1. **Pick a Bot.** Use your own, or choose **New Bot** (the + button) and name it "GrokFit Coach".
 2. **Give it the job.** Paste `bot/profile.md` (below the line) as a message.

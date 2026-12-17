@@ -1,6 +1,6 @@
 # Launch posts
 
-Drafts only. Do not post until Dylan approves. Replace {repo_link} (or the Bot template link).
+Drafts only. Do not post until Dylan approves.
 
 ## X: launch (main post)
 Give your Grok Bot one link and it becomes your 30-day coach. It writes the plan and only texts you when it matters.
@@ -11,7 +11,7 @@ Free and open source. Starting #GrokFit30 today. Who's in?
 
 ## X: reply under the launch post
 Paste this into your Grok Bot:
-"Set up GrokFit from {repo_link} and onboard me."
+"Set up GrokFit from https://github.com/Triple-dylan/grokfit and onboard me."
 
 No extra app. Whoop optional. Not medical advice.
 
@@ -23,7 +23,7 @@ Sit-to-stand (60s): {n}
 Plank: {time}
 Mile: {time}
 
-Retest on Day 29. My AI coach wrote the plan, my job is the Daily 3. Join me: {repo_link}
+Retest on Day 29. My AI coach wrote the plan, my job is the Daily 3. Join me: https://github.com/Triple-dylan/grokfit
 
 ## X: milestone (Days 7, 14, 21)
 #GrokFit30 Day {day}
@@ -44,4 +44,4 @@ The challenge is simple on purpose: three things a day (move, fuel, recover), a 
 
 The part I care about most: it tracks trends and stays quiet unless something is worth flagging.
 
-I'm starting #GrokFit30 today and will share my Day 30 grid. Not medical advice. If you want to run it with me: {repo_link}
+I'm starting #GrokFit30 today and will share my Day 30 grid. Not medical advice. If you want to run it with me: https://github.com/Triple-dylan/grokfit

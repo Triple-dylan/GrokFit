@@ -11,7 +11,7 @@ My AI coach wrote the plan. My only job: the Daily 3 (Move, Fuel, Recover) for 3
 
 Starting benchmarks: {pushups} push-ups, {sts} sit-to-stands, {plank} plank, {mile} mile.
 
-Join me: {repo_link}
+Join me: https://github.com/Triple-dylan/grokfit
 
 ## Day 7, 14 and 21
 #GrokFit30 Day {day}
@@ -33,6 +33,6 @@ Sit-to-stand {sts_1} to {sts_29}
 Plank {plank_1} to {plank_29}
 Mile {mile_1} to {mile_29}
 
-Free AI coach kit: {repo_link}
+Free AI coach kit: https://github.com/Triple-dylan/grokfit
 
 Reply: Biggest lesson: {one_line_lesson}. Next 30: {goal}.
