@@ -2,7 +2,7 @@
 
 Share only what you are comfortable sharing. Leave any line out. Keep weight, photos and health metrics private unless you really want them public.
 
-Your coach fills these in from `data/log.csv`. The grid is 6 squares per row, one per day (🟩 Daily 3, 🟨 floor day, ⬜ missed).
+Your coach fills these in from `data/log.csv` and the benchmarks in `data/profile.json`. The grid is 6 squares per row, one per day (🟩 Daily 3, 🟨 floor day, ⬜ missed).
 
 ## Day 1
 Day 1 of #GrokFit30.
