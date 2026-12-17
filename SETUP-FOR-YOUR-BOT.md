@@ -37,7 +37,7 @@ Before connecting, tell them their device's limit in one line: Oura needs an act
 If they picked a wearable, offer to connect it now with `grokfit-wearables`, which routes to the guide in `skills/wearables/devices/` (Whoop, Oura, Fitbit or Pixel Watch, Apple Watch). Walk them through its "For you" steps one at a time. For Whoop: after the redirect address is saved, run `whoop.py --exchange <code>`, confirm with `whoop.py --status`, and tell them every morning/evening/watch pull should start with one sequential `whoop.py --refresh`. Never ask for keys, secrets or codes in chat; use the secure secret card. If they would rather skip it, use manual logging. They can connect later by saying "connect my wearable".
 
 ## 8. Hand off
-Tell them, in 2 to 3 sentences: Day 1 (benchmark test) is tomorrow unless they want today, their Daily 3, and that they can say "today" any time.
+Tell them, in 2 to 3 sentences: Day 1 (benchmark test) is tomorrow unless they want today, their Daily 3, and that they can say "today" any time. Save the date of Day 1 as `start_date` in `profile.json`; every challenge day is counted from it.
 
 ## Never
 - Never buy, post or send anything to anyone but your user.

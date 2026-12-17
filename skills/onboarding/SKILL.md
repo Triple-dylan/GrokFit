@@ -35,5 +35,10 @@ Finish by restating the profile in 3 lines, then hand off to `grokfit-program-ge
 
 Schema:
 ```json
-{"screen":"clear","goals":["get_stronger"],"experience":"new","equipment":["home_dumbbells","walk"],"days_per_week":3,"session_min":40,"units":"lb","height":null,"weight":null,"food":{"restrictions":[],"prep_day":"Sun","protein_mode":"grams","protein_target_g":null},"budget":{"amount":null,"period":"week","stores":[]},"wearable":"none","bedtime":"22:30","wake":"06:30","morning_messages":"on_change","start_date":null,"limits":[]}
+{"screen":"clear","goals":["get_stronger"],"experience":"new","equipment":["home_dumbbells","walk"],"days_per_week":3,"session_min":40,"units":"lb","height":null,"weight":null,"food":{"restrictions":[],"prep_day":"Sun","protein_mode":"grams","protein_target_g":null},"budget":{"amount":null,"period":"week","stores":[]},"wearable":"none","bedtime":"22:30","wake":"06:30","morning_messages":"on_change","start_date":null,"limits":[],"benchmarks":{"day1":null,"day29":null}}
+```
+
+`start_date` is the date of Day 1, set at hand-off. After each benchmark test, save the results to `benchmarks.day1` or `benchmarks.day29`:
+```json
+{"date":null,"pushups":null,"pushup_version":"wall","sit_to_stand":null,"plank_sec":null,"mile_time":null,"mile_avg_hr":null,"lift":null}
 ```

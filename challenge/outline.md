@@ -28,6 +28,8 @@ Warm up 5 minutes first. Stop any test when form breaks or anything hurts. Use t
 4. **Mile:** walk or jog 1 mile at a comfortably hard pace (you can still talk in short phrases). Record time, and average heart rate if you wear a tracker.
 5. **Optional, gym users:** pick one lift and a load you can move about 10 times. Do reps until you have 1 good rep left in the tank. Retest at the same load.
 
+Your coach saves your results, and the push-up version you used, in `profile.json` (`benchmarks`). That keeps Day 29 matched to Day 1 and fills in your share posts.
+
 Resting heart rate and sleep averages come from your log if you have them. Weight and photos are optional and stay private.
 
 ## Weekly arc

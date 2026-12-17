@@ -1,6 +1,6 @@
 ---
 name: grokfit-weekly-recap
-description: Use on the weekly recap run (challenge Days 7, 14, 21, 28) or when the user asks how the week went. Summarizes the grid, trends and adherence, and sets next week.
+description: Use on the weekly recap run (challenge Days 7, 14, 21, 28 and 30) or when the user asks how the week went. Summarizes the grid, trends and adherence, and sets next week.
 ---
 # Weekly recap
 
@@ -15,6 +15,6 @@ Send one message, under 8 lines:
 6. Target changes, if any, with the reason. Nutrition targets change here and only here (or when the user asks).
 7. Challenge day and next milestone.
 
-On Days 7, 14 and 21, offer the matching share post from `challenge/day30-share-template.md` filled in, in one line ("Want your Week 2 post?").
+On Days 7, 14 and 21, offer the matching share post from `challenge/day30-share-template.md` filled in, in one line ("Want your Week 2 post?"). On Day 30, make it the final recap: the full grid, Day 1 to Day 29 benchmark changes from `profile.json`, then offer the Day 30 post and planning the next 30, in one line each.
 
 Update `data/program.md` for next week, folding in what the week's `## Changes` lines say actually happened, and log the recap in `data/sent_flags.txt`.
