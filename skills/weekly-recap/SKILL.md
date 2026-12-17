@@ -12,9 +12,9 @@ Send one message, under 8 lines:
 3. 7-day averages vs the prior week: sleep, recovery or HRV, resting HR, weight (if logged).
 4. Best win (PR, streak, consistency).
 5. One thing to fix next week, with a concrete action.
-6. Target changes, if any, with the reason.
+6. Target changes, if any, with the reason. Nutrition targets change here and only here (or when the user asks).
 7. Challenge day and next milestone.
 
 On Days 7, 14 and 21, offer the matching share post from `challenge/day30-share-template.md` filled in, in one line ("Want your Week 2 post?"). On Day 30, make it the final recap: the full grid, Day 1 to Day 29 benchmark changes from `profile.json`, then offer the Day 30 post and planning the next 30, in one line each.
 
-Update `data/program.md` for next week and log the recap in `data/sent_flags.txt`.
+Update `data/program.md` for next week, folding in what the week's `## Changes` lines say actually happened, and log the recap in `data/sent_flags.txt`.

@@ -7,7 +7,7 @@ No wearable needed. Whoop, Oura, Fitbit, Pixel Watch and Apple Watch are support
 ## Wearable support
 | Device | Support | Know before you start |
 |---|---|---|
-| Whoop | Full | Needs your own free Whoop developer app (setup walks you through it). |
+| Whoop | Full | Needs your own free Whoop developer app (setup walks you through it). Use `whoop.py` for every refresh and pull so rotating refresh tokens stay healthy. |
 | Oura Ring | Full | Needs an active Oura Membership (Gen3 and newer). |
 | Fitbit or Pixel Watch | Works | Google makes personal apps sign in again every 7 days. Your Bot reminds you. |
 | Apple Watch | Works | Needs a paid iPhone app (Health Auto Export, about $7 a year). iOS can delay syncs. |
@@ -27,7 +27,8 @@ GrokFit is not an app or a server. It is a set of instructions, skills and routi
 - `SETUP-FOR-YOUR-BOT.md`: the steps your Bot follows to set itself up.
 - `bot/profile.md`: the GrokFit Coach rules your Bot remembers.
 - `skills/`: six skills (onboarding, program generator, daily check-ins, nutrition and grocery, weekly recap, wearables).
-- `routines/`: three routines (morning, evening, weekly recap), each a message you paste.
+- `routines/`: five routines (wearable keepalive, morning, daytime watch, evening, weekly recap), each a message you paste.
+- `skills/wearables/devices/whoop.py`: hardened Whoop OAuth helper (locked refresh, atomic token writes, clear auth-failure exit).
 - `challenge/`: the 30-day outline, benchmark tests, CSV log schema, share templates.
 - `TESTING.md`: a user-zero checklist for trying the kit end to end.
 
@@ -50,7 +51,7 @@ Your Bot downloads the kit, saves the skills, runs a short safety screen and a f
 7. **Check your time zone** in **Settings > Bot > Timezone**.
 8. **Optional: connect a wearable.** Attach your device's guide from `skills/wearables/devices/` and say "connect my wearable".
 
-What to expect day to day: the Bot messages you when your plan changes, on milestone days, or once in the evening if you have not logged your Daily 3. Reply in a few words ("all 3", "floor", "missed"). Say "today" any time to see today's session.
+What to expect day to day: the Bot messages you when your plan changes, on milestone days, or once in the evening if you have not logged your Daily 3. Whenever you actually work out, it tells you the same day what the session counts for this week and how your plan shifts. If your wearable disconnects, the Bot fixes the connection itself and keeps coaching in the meantime. Reply in a few words ("all 3", "floor", "missed"). Say "today" any time to see today's session.
 
 ## Your data
 GrokFit keeps its files in `/workspace/grokfit/data/` on your Bot's computer. Every Bot on your account can read `/workspace`, so if you run other Bots, they can see this folder too. Wearable keys go in the secure secret card, never in chat. Nothing in this repo holds personal data; never commit yours.
