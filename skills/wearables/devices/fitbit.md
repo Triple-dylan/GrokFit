@@ -1,6 +1,6 @@
 # Fitbit and Pixel Watch (Google Health API)
 
-Checked against developers.google.com/health, 2026-12-01.
+Checked against developers.google.com/health, 2026-12-01. Resting heart rate and HRV types checked 2026-12-17.
 
 Heads up: the old Fitbit Web API was turned off on November 2, 2026. Fitbit data now comes through Google's **Google Health API**. Old Fitbit dev apps and tokens no longer work.
 
@@ -22,6 +22,6 @@ The catch: a personal (unverified) Google app is in Testing mode, and Google exp
 - Testing-mode refresh tokens expire after 7 days. Track the date. On day 6, add one line to the evening message asking them to reconnect. If it has lapsed, log manually and say so once.
 - Check linking first: `GET https://health.googleapis.com/v4/users/me/identity`. A 400 `ACCOUNT_NOT_LINKED` means step 1 isn't done.
 - Data: `GET https://health.googleapis.com/v4/users/me/dataTypes/{type}/dataPoints` with `filter`, `page_size` (sleep and exercise max 25) and `nextPageToken`. Confirmed types: `sleep`, `steps`, `exercise`. Daily totals: `POST .../dataPoints:dailyRollUp`; `heart-rate` is named for rollups.
-- Resting heart rate and HRV: the exact data-type names weren't confirmed in review. Look them up in Google's data-types reference on first run; leave the columns blank until then.
+- Resting heart rate: data type `daily-resting-heart-rate` (one value per day, list only, no rollup). HRV: data type `daily-heart-rate-variability`, field `averageHeartRateVariabilityMilliseconds` (RMSSD, like Whoop and Oura; list only, no rollup). Both need the health metrics scope from step 5. Google's docs don't show the resting heart rate value field, so read it from the first data point; leave `rhr_bpm` blank until you have it.
 - Limits: 300 requests per minute per user. Retry 429, 503 and 504 with backoff.
 - Publishing GrokFit as a verified Google app (no weekly reconnect) needs Google's restricted-scope review and a paid security assessment. Not worth it for a personal kit.
