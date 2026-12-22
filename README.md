@@ -10,7 +10,33 @@ GrokFit is built around the **GrokFit 30 challenge** (#GrokFit30): 30 days, thre
 
 > GrokFit is not medical advice and is for adults (18+). See [Safety](#safety).
 
+## What it looks like
+
+Example messages from a coach on Day 1 and Day 30. The numbers are made up.
+
+**Day 1, morning**
+
+> Day 1 of GrokFit 30. Today is your fitness test: push-ups, sit-to-stands, a plank and a mile, after a 5 minute warm-up. Rough day? A 10 minute walk still counts.
+
+**Day 1, evening**, after you text your results
+
+> Saved: 14 incline push-ups, 22 sit-to-stands, 0:48 plank, 13:10 mile. Same setup on Day 29. Want your Day 1 post?
+
+**Day 30**
+
+> You finished GrokFit 30. 🏁<br>
+> 🟩🟩🟩🟩🟨🟩<br>
+> 🟩🟩🟩🟩🟩🟩<br>
+> 🟩🟨🟩🟩🟩🟩<br>
+> 🟩🟩🟩🟨🟩🟩<br>
+> 🟩🟩🟩🟩🟩🟩
+>
+> Day 1 to Day 29: push-ups 14 to 21, sit-to-stands 22 to 29, plank 0:48 to 1:15, mile 13:10 to 12:05.<br>
+> 23 of 24 sessions done, and no missed days.<br>
+> Want your Day 30 post, and a plan for the next 30?
+
 ## Contents
+- [What it looks like](#what-it-looks-like)
 - [Get started in 2 minutes](#get-started-in-2-minutes)
 - [How the challenge works](#how-the-challenge-works)
 - [Using GrokFit day to day](#using-grokfit-day-to-day)
@@ -91,7 +117,7 @@ Check your time zone in **Settings > Bot > Timezone** so the routines run at the
 
 | Device | Works? | Good to know |
 |---|---|---|
-| Whoop | Yes | You make a free Whoop developer app. The guide walks you through it in about 10 minutes. |
+| Whoop | Yes, tested | You make a free Whoop developer app. The guide walks you through it in about 10 minutes. |
 | Oura Ring | Yes | Needs an active Oura Membership (Gen3 and newer rings). |
 | Fitbit or Pixel Watch | Yes | Google makes you sign in again every 7 days. Your coach reminds you. |
 | Apple Watch | Yes | Needs Health Auto Export, a paid iPhone app (about $7 a year). iPhone syncs can run late. |
@@ -162,6 +188,7 @@ Ideas, fixes and new wearable guides are very welcome. You don't need to write c
 | [`routines/`](routines/) | Five routines, each a message you paste into your Bot. |
 | [`challenge/`](challenge/) | The 30-day outline, fitness tests, log columns and share templates. |
 | [`TESTING.md`](TESTING.md) | A checklist for testing the whole kit on your own Bot. |
+| [`tests/`](tests/) | Automatic tests for the Whoop helper. They run on every pull request. |
 | [`marketing/`](marketing/) | Draft launch posts. |
 
 ## License

@@ -1,6 +1,6 @@
 # Launch posts
 
-Drafts only. Do not post until Dylan approves.
+Posts for sharing GrokFit on X and LinkedIn. Running the challenge? Copy any X post and fill in the {braces} with your own numbers. The LinkedIn post is the launch post from GrokFit's maintainer.
 
 ## X: launch (main post)
 Give your Grok Bot one link and it becomes your 30-day coach. It writes the plan and only texts you when it matters.
@@ -35,7 +35,7 @@ Retest on Day 29. My AI coach wrote the plan, my job is the Daily 3. Join me: ht
 ## X: Day 30
 Use the Day 30 template in `challenge/day30-share-template.md`.
 
-## LinkedIn
+## LinkedIn (maintainer's launch post)
 I built GrokFit, a free, open-source kit that turns your Grok Bot into a personal coach, and I'm using it to run a 30-day challenge in public.
 
 Setup is one message: give your Grok Bot the repo link and it sets itself up and onboards you. It runs a quick safety screen, asks your goals, equipment and schedule, and writes a 30-day strength, zone 2 and mobility plan. It can read a Whoop, or a 10-second daily log. If you give it a grocery budget, it builds a meal-prep list to fit.
