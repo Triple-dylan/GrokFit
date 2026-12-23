@@ -7,7 +7,7 @@ No wearable needed. Whoop, Oura, Fitbit, Pixel Watch and Apple Watch are support
 ## Wearable support
 | Device | Support | Know before you start |
 |---|---|---|
-| Whoop | Full | Needs your own free Whoop developer app (setup walks you through it). Use `whoop.py` for every refresh and pull so rotating refresh tokens stay healthy. |
+| Whoop | Full | Needs your own free Whoop developer app (or a managed connector like Memory.fit). Use `whoop.py` for every refresh/pull; keepalive uses `--health` so single-use refresh tokens are not rotated unnecessarily. |
 | Oura Ring | Full | Needs an active Oura Membership (Gen3 and newer). |
 | Fitbit or Pixel Watch | Works | Google makes personal apps sign in again every 7 days. Your Bot reminds you. |
 | Apple Watch | Works | Needs a paid iPhone app (Health Auto Export, about $7 a year). iOS can delay syncs. |
@@ -28,7 +28,7 @@ GrokFit is not an app or a server. It is a set of instructions, skills and routi
 - `bot/profile.md`: the GrokFit Coach rules your Bot remembers.
 - `skills/`: six skills (onboarding, program generator, daily check-ins, nutrition and grocery, weekly recap, wearables).
 - `routines/`: five routines (wearable keepalive, morning, daytime watch, evening, weekly recap), each a message you paste.
-- `skills/wearables/devices/whoop.py`: hardened Whoop OAuth helper (locked refresh, atomic token writes, clear auth-failure exit).
+- `skills/wearables/devices/whoop.py`: hardened Whoop OAuth helper (locked refresh, `Connection: close` transport, dead-token marker, `--health` for keepalive, clear auth-failure exit). Tests: `python3 -m unittest skills.wearables.devices.test_whoop`.
 - `challenge/`: the 30-day outline, benchmark tests, CSV log schema, share templates.
 - `TESTING.md`: a user-zero checklist for trying the kit end to end.
 
