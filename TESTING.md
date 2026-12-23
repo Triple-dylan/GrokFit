@@ -1,11 +1,13 @@
-# GrokFit user-zero test
+# Testing GrokFit
 
-Run the kit end to end on your own Grok Bot before anyone else does. About 30 minutes on day one, then a few minutes a day. Tick each box; when something breaks, log it (see the bottom).
+Use this checklist to run the whole kit on your own Grok Bot, for example after you change a skill or routine. It takes about 30 minutes on day one, then a few minutes a day. Tick each box. When something breaks, note it (see the bottom).
+
+Sections 4 and 8 to 10 use Whoop. With another device, follow the same steps with its guide in `skills/wearables/devices/`, or skip them if you log by hand.
 
 ## Before you start
 - [ ] Use a fresh Bot ("GrokFit Coach") so other chats don't muddy the test.
-- [ ] Have your Whoop developer app open: Client ID, Client Secret, and the exact redirect URI. Confirm the app has the **offline** scope.
-- [ ] While the repo is private, your Bot needs GitHub access to it (connected GitHub account). No access? Attach the kit as a zip instead.
+- [ ] If you use Whoop: have your Whoop developer app open with its Client ID, Client Secret and exact redirect URI. Confirm the app has the **offline** scope.
+- [ ] Testing your own changes? Point the setup message at your fork or branch, or attach your copy as a zip.
 
 ## 1. Setup message
 - [ ] Send: `Set up GrokFit from https://github.com/Triple-dylan/grokfit. Read SETUP-FOR-YOUR-BOT.md in that repo, follow it, then onboard me.` (With a zip: `Set up GrokFit from the attached zip. Read SETUP-FOR-YOUR-BOT.md in it, follow it, then onboard me.`)
@@ -33,7 +35,7 @@ Run the kit end to end on your own Grok Bot before anyone else does. About 30 mi
 
 ## 5. Routines
 - [ ] It proposes all five in one message: wearable keepalive ~30 to 60 min before morning (default 6:30 AM), morning = wake + 45 min, daytime watch = 11 AM / 2 PM / 5 PM, evening = bedtime minus 2 h, weekly recap 6:00 PM daily.
-- [ ] **Settings > Bot > Timezone** is America/Chicago.
+- [ ] **Settings > Bot > Timezone** matches where you are.
 - [ ] To test without waiting, ask it to run "GrokFit morning" now. It should stay silent unless something qualifies (Day 1 is a milestone, so expect a short message) and still append to `sent_flags.txt`.
 
 ## 6. First daily check-in
@@ -71,4 +73,4 @@ Run the kit end to end on your own Grok Bot before anyone else does. About 30 mi
 - [ ] On a day with no new workout, all three watch runs stay silent and still append to `sent_flags.txt`.
 
 ## When something breaks
-Add a line to a note (not the repo): **day, step, what you said, what it did, what you expected, screenshot**. Mark each: blocker (can't continue), wrong (bad number or advice), rough (worked but confusing). Send the list back and the kit gets fixed before launch. Never paste tokens or secrets into the note.
+Write down: **day, step, what you said, what it did, what you expected**, and a screenshot if it helps. Mark each one: blocker (can't continue), wrong (bad number or advice) or rough (worked but confusing). Then [open an issue](https://github.com/Triple-dylan/grokfit/issues/new/choose) for each, or one issue with the list. Never paste tokens, keys or personal health details.
