@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Unit tests for the hardened Whoop OAuth helper.
 
-Covers live failure modes from Dylan's refresh.log (Dec 17–22, 2026):
+Covers live failure modes from live refresh.log evidence (Dec 17-22, 2026):
 RemoteDisconnected / IncompleteRead on token POSTs and API GETs, single-use
 refresh-token loss, HTTP 400 dead-token hammering, lock contention, and
 unnecessary refresh avoidance. No real tokens or network.
@@ -173,7 +173,7 @@ class TestTransportAndRefresh(WhoopHelperTestCase):
                 whoop._clear_auth_dead(self.paths)
                 with self.assertRaises(whoop.AuthFailed):
                     # Force _post_token path via force refresh; mock raises AuthFailed
-                    # from our wrapper — call refresh which posts.
+                    # from our wrapper: call refresh which posts.
                     with mock.patch.object(
                         whoop,
                         "_post_token",

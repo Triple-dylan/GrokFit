@@ -4,13 +4,13 @@ Checked against developer.whoop.com (OAuth, Getting Started and API pages), 2026
 
 ## For you (about 10 minutes)
 
-**Prefer zero DIY OAuth?** Check the Grok Bot plugin marketplace for a managed wearable connector — **Memory.fit** (marketplace id `96252749`, unverified). That option handles Whoop sign-in and token upkeep for you. Use DIY below only if you want GrokFit talking to Whoop through your own developer app.
+**Prefer zero DIY OAuth?** Check the Grok Bot plugin marketplace for a managed wearable connector: **Memory.fit** (marketplace id `96252749`, unverified). That option handles Whoop sign-in and token upkeep for you. Use DIY below only if you want GrokFit talking to Whoop through your own developer app.
 
 1. Go to developer.whoop.com and sign in with your Whoop account. Open the **Developer Dashboard** and create a team if asked. Already made a Whoop app? Reuse it: check steps 3 and 4 match, then skip to step 5. (Whoop allows up to 5 apps per account.)
 2. Create an app. Name: "GrokFit (personal)".
 3. Scopes: tick **read:recovery, read:cycles, read:sleep, read:workout, read:profile, read:body_measurement**, and **offline** (without offline, Whoop gives no refresh token and you get disconnected every hour).
 4. Redirect URI: an **https** address. Simpler options if you do not already own a domain:
-   - A free **GitHub Pages** page (even a one-line `index.html` repo) such as `https://yourname.github.io/whoop-callback/` — the page never needs to load successfully; Whoop only redirects the browser there.
+   - A free **GitHub Pages** page (even a one-line `index.html` repo) such as `https://yourname.github.io/whoop-callback/`: the page never needs to load successfully; Whoop only redirects the browser there.
    - Any https URL you control (Netlify/Cloudflare Pages work the same way).
    - Whoop's docs show forms like `https://…` or `whoop://…`. They do not list `http://localhost` as allowed, so only use localhost if the dashboard accepts it.
    Write the redirect URI down exactly: the Bot must use the same string.
@@ -28,7 +28,7 @@ Two failure modes kill the connection:
 1. **Parallel refreshes.** Two processes POST the same refresh token; the first wins and rotates; the second gets HTTP 400 (`invalid_request` / `invalid_grant`).
 2. **Dropped connection mid-refresh.** Whoop accepts the refresh and rotates server-side, but the TCP response never reaches the client (`RemoteDisconnected`, `IncompleteRead`, short client timeout, or a 502 after rotation). The new token is lost; the old one is already dead. The next refresh returns HTTP 400 forever until browser re-authorization.
 
-Live evidence (Dylan's box, Dec 17–22 2026): 36+ GET retries for `IncompleteRead` / `RemoteDisconnected` on the Whoop API path; twice a refresh POST hit `RemoteDisconnected`, then every later refresh returned HTTP 400 until a browser re-auth (`--exchange`). The daily keepalive that called `--refresh` near access-token expiry was one of those two killers.
+Live box evidence (Dec 17-22 2026): 36+ GET retries for `IncompleteRead` / `RemoteDisconnected` on the Whoop API path; twice a refresh POST hit `RemoteDisconnected`, then every later refresh returned HTTP 400 until a browser re-auth (`--exchange`). The daily keepalive that called `--refresh` near access-token expiry was one of those two killers.
 
 ### What client-side hardening fixes vs cannot fix
 
@@ -90,7 +90,7 @@ python3 /workspace/grokfit/skills/wearables/devices/whoop.py get /v2/recovery --
 - Code exchange: run `whoop.py --exchange <code>` (or the equivalent POST to `https://api.prod.whoop.com/oauth/oauth2/token` with `grant_type=authorization_code`, `code`, `redirect_uri`, `client_id`, `client_secret`). Save both tokens only through the helper's atomic write. Exchange clears `auth_dead.json`.
 - Refresh: only via `whoop.py --refresh` / `--force-refresh` / the locked step inside `get` or `--health`. A refresh invalidates the old access and refresh tokens; a second refresh at the same time fails. Always one at a time, always save the new refresh token at once.
 - Keepalive / connection probe: `whoop.py --health` only.
-- Refresh failure (HTTP 400 on the token URL, mid-refresh drop, `auth_dead=yes` on `--status`, or exit code 2 / `WHOOP AUTH FAILED: re-authorize`): do not retry the same refresh token. Re-authorize immediately using the Authorize URL above, per `grokfit-wearables` rule 6. Prefer the user's saved browser login. If a routine run cannot complete the login on its own, surface the re-auth to the user the **same day** (one short ask for the redirect address in the secure secret card). Never let a broken Whoop connection sit unaddressed across multiple days, and never pause routines while re-auth is pending. Unattended approval cards can expire — that is expected; alert promptly instead of waiting.
+- Refresh failure (HTTP 400 on the token URL, mid-refresh drop, `auth_dead=yes` on `--status`, or exit code 2 / `WHOOP AUTH FAILED: re-authorize`): do not retry the same refresh token. Re-authorize immediately using the Authorize URL above, per `grokfit-wearables` rule 6. Prefer the user's saved browser login. If a routine run cannot complete the login on its own, surface the re-auth to the user the **same day** (one short ask for the redirect address in the secure secret card). Never let a broken Whoop connection sit unaddressed across multiple days, and never pause routines while re-auth is pending. Unattended approval cards can expire: that is expected; alert promptly instead of waiting.
 - Data: use `whoop.py get` against base `https://api.prod.whoop.com/developer`. Paths: `/v2/recovery`, `/v2/activity/sleep`, `/v2/cycle`, `/v2/activity/workout`. Params: `start`, `end` (ISO date-times), `limit` (max 25), `nextToken` (from the response's `next_token`). Results are in `records`. Use only records with `score_state` `SCORED`.
 - Map: `score.recovery_score` to `recovery_pct`, `score.hrv_rmssd_milli` to `hrv_ms` (rounded), `score.resting_heart_rate` to `rhr_bpm`, sleep `score.stage_summary.total_in_bed_time_milli` minus `total_awake_time_milli` (converted to hours) to `sleep_hours`, workouts to `session_done`. Skip naps when picking last night's sleep.
 - Still to confirm on first run: the code-exchange body format (try form-encoded first, then JSON) and which redirect addresses the dashboard accepts.

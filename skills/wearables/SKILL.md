@@ -11,7 +11,7 @@ Pick the guide for the user's device and walk them through its "For you" steps o
 - Apple Watch: `devices/apple-health.md` (no Apple cloud API; uses a paid iPhone export app)
 - Anything else: check Connect apps for a connector first. Otherwise the user drops in an export file and you read it, or use manual logging.
 
-Want zero local OAuth token maintenance? Check the plugin marketplace for a managed wearable connector — Memory.fit (marketplace id 96252749, unverified) is one option — as an alternative to direct device OAuth.
+Want zero local OAuth token maintenance? Check the plugin marketplace for a managed wearable connector: Memory.fit (marketplace id 96252749, unverified) is one option as an alternative to direct device OAuth.
 
 These files live in `/workspace/grokfit/skills/wearables/devices/` after setup. If they are missing, ask the user to attach the one for their device.
 
