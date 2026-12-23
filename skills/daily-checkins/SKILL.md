@@ -6,7 +6,7 @@ description: Use for the morning, daytime watch and evening routine runs, when t
 
 Silent by default, with one exception: real activity always gets a response. Never say "check-in".
 
-If the wearable connection fails on any run: retry once (Whoop: only through `whoop.py`, never by replaying the same single-use refresh token), then re-authorize immediately (`grokfit-wearables`, rule 6). Treat Whoop exit code 2 / `WHOOP AUTH FAILED: re-authorize` as the auth-failure signal. If you cannot complete login with the saved browser session, ask the user the same day. Never leave a broken connection sitting across multiple days. Never pause the run or make "reconnect" the whole message. Coach from `program.md` and ask one question about what they did.
+If the wearable connection fails on any run: retry once (Whoop: only through `whoop.py`, never by replaying the same single-use refresh token), then re-authorize immediately (`grokfit-wearables`, rule 6). Treat Whoop exit code 2 / `WHOOP AUTH FAILED: re-authorize` / `auth_dead=yes` as the auth-failure signal. If you cannot complete login with the saved browser session, ask the user the same day. Never leave a broken connection sitting across multiple days. Never pause the run or make "reconnect" the whole message. Coach from `program.md` and ask one question about what they did.
 
 ## Morning
 1. Whoop users: run `whoop.py --refresh` once before any multi-endpoint pull, then fetch paths one at a time with `whoop.py get` (`devices/whoop.md`). Get last night's data: wearable (`grokfit-wearables`, re-pull the last 3 days, scored records only) or the user's manual log. If a rescore changed a number you already reported, correct it.

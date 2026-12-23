@@ -24,12 +24,13 @@ Run the kit end to end on your own Grok Bot before anyone else does. About 30 mi
 - [ ] `data/program.md` has Day 1 benchmarks, four weeks, Day 28 easy, Day 29 retest, Day 30 results, each day with a floor version.
 
 ## 4. Whoop
-- [ ] It says Whoop's one-line limit, then offers to connect. It may also mention a managed marketplace connector (for example Memory.fit) as an optional alternative to local OAuth.
+- [ ] It says Whoop's one-line limit, then offers to connect. It may also mention a managed marketplace connector (Memory.fit, marketplace id 96252749) as an optional alternative to local OAuth, and that a GitHub Pages https callback is enough for DIY.
 - [ ] Every secret (ID, secret, redirect URI, the returned address) goes through the **secure secret card**. If it ever asks in chat, that's a bug: don't paste, log it.
-- [ ] After you approve on Whoop and paste the redirect address, it runs `whoop.py --exchange <code>`, confirms with `whoop.py --status` (age/expiry only, no token values in chat), and shows last night's sleep hours, recovery %, HRV and resting HR.
+- [ ] After you approve on Whoop and paste the redirect address, it runs `whoop.py --exchange <code>`, confirms with `whoop.py --status` (age/expiry and `auth_dead=no` only, no token values in chat), and shows last night's sleep hours, recovery %, HRV and resting HR.
 - [ ] Spot-check those four numbers against the Whoop app. Sleep may differ slightly (in bed minus awake).
 - [ ] Ask "pull my last 7 days". It should run `whoop.py --refresh` once first, then page through with sequential `whoop.py get` calls, skipping unscored days without guessing. Parallel refreshes are a bug.
 - [ ] Next morning: it still pulls data without asking you to reconnect (proves the refresh token works). Check `~/.grokfit/whoop/refresh.log` has a timestamped line and `tokens.json.prev` exists after a refresh.
+- [ ] Run `python3 -m unittest skills.wearables.devices.test_whoop` from the repo root: all tests pass.
 
 ## 5. Routines
 - [ ] It proposes all five in one message: wearable keepalive ~30 to 60 min before morning (default 6:30 AM), morning = wake + 45 min, daytime watch = 11 AM / 2 PM / 5 PM, evening = bedtime minus 2 h, weekly recap 6:00 PM daily.
@@ -49,8 +50,8 @@ Run the kit end to end on your own Grok Bot before anyone else does. About 30 mi
 
 ## 8. Break the connection on purpose
 - [ ] Kill the wearable auth: revoke the app's access on the device's site (or overwrite the saved refresh token with junk) so the next refresh fails.
-- [ ] Run `whoop.py --refresh` directly: stderr must include `WHOOP AUTH FAILED: re-authorize` and the exit code must be 2. It must not keep retrying the same refresh token.
-- [ ] Run "GrokFit wearable keepalive" now. When healthy it stays silent; on auth failure it starts re-auth immediately and does not wait for the morning run.
+- [ ] Run `whoop.py --refresh` directly: stderr must include `WHOOP AUTH FAILED: re-authorize` and the exit code must be 2. It must not keep retrying the same refresh token. A second `--refresh` must short-circuit on `auth_dead` without another token POST. `--status` must show `auth_dead=yes`.
+- [ ] Run "GrokFit wearable keepalive" now. It must call `whoop.py --health` (not `--refresh`). When healthy it stays silent; on auth failure it starts re-auth immediately and does not wait for the morning run.
 - [ ] Run "GrokFit morning" now. It must: treat exit code 2 as auth failure, start re-authorizing on its own (open the sign-in link, use your saved browser login, ask you only for the one step it truly needs, like the redirect address in the secure secret card). If it cannot finish login alone, that ask happens the same day, not days later.
 - [ ] The same message still coaches: today's session plus one question about what you did. A bare "reconnect your wearable" with no coaching is a bug.
 - [ ] It never pauses or disables a routine, and the evening run still goes out. Any held message or paused routine is a bug. Leaving the broken connection quiet across multiple days is a bug.

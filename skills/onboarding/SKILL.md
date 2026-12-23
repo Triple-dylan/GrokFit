@@ -27,7 +27,7 @@ Any yes to 2 to 8: suggest they check with a professional before the challenge. 
 5. Units: lb or kg. Body stats: height, weight (both optional, used only for targets).
 6. Food: restrictions, dislikes, cooking skill, prep day. Tracking protein in grams, or the simple "protein at every meal" version? If grams: do they already have a daily target? Use theirs; otherwise set one with `grokfit-nutrition-grocery`. Save it as `protein_target_g`.
 7. Budget (optional): weekly or monthly grocery budget and preferred stores.
-8. Wearable: Whoop, Oura, Fitbit or Pixel Watch, Apple Watch, other, or none (see `grokfit-wearables`). Say the device's limit in one line (Oura: membership; Fitbit/Pixel: re-sign-in every 7 days; Apple: paid iPhone app, syncs can lag).
+8. Wearable: Whoop, Oura, Fitbit or Pixel Watch, Apple Watch, other, or none (see `grokfit-wearables`). Say the device's limit in one line (Oura: membership; Fitbit/Pixel: re-sign-in every 7 days; Apple: paid iPhone app, syncs can lag; Whoop: own developer app or managed Memory.fit connector — DIY needs an https redirect such as GitHub Pages).
 9. Bedtime target and wake time.
 10. Morning messages: every day, or only when the plan changes (default)?
 
