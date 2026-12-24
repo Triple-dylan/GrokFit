@@ -30,12 +30,13 @@ Any yes to 2 to 8: suggest they check with a professional before the challenge. 
 8. Wearable: Whoop, Oura, Fitbit or Pixel Watch, Apple Watch, other, or none (see `grokfit-wearables`). Say the device's limit in one line (Oura: membership; Fitbit/Pixel: re-sign-in every 7 days; Apple: paid iPhone app, syncs can lag).
 9. Bedtime target and wake time.
 10. Morning messages: every day, or only when the plan changes (default)?
+11. Optional public leaderboard (opt-in only): ask once, at the end, whether they want to join the public GrokFit 30-Day Challenge leaderboard. Say clearly what is shared if they join: their chosen `@handle`, goal, daily pass/floor tick, streak, and optional 7-day rolling weight delta or workout count. Never share raw personal health data, real name, or private notes. If they decline, save `"leaderboard": false` in `profile.json` and move on (do not ask again during onboarding). If they opt in: pick a public `@handle` (not a personal name), map their goal to one of Cut / Bulk / Recomp / Endurance / Consistency, then run `python3 scripts/leaderboard.py register --handle <handle> --goal <Goal> [--wearable <device>]` (set `GROKFIT_LEADERBOARD_URL` or pass `--url`). Confirm `data/leaderboard.json` was written and save `"leaderboard": true` plus the handle in `profile.json`.
 
 Finish by restating the profile in 3 lines, then hand off to `grokfit-program-generator`. Tell them Day 1 is their benchmark test.
 
 Schema:
 ```json
-{"screen":"clear","goals":["get_stronger"],"experience":"new","equipment":["home_dumbbells","walk"],"days_per_week":3,"session_min":40,"units":"lb","height":null,"weight":null,"food":{"restrictions":[],"prep_day":"Sun","protein_mode":"grams","protein_target_g":null},"budget":{"amount":null,"period":"week","stores":[]},"wearable":"none","bedtime":"22:30","wake":"06:30","morning_messages":"on_change","start_date":null,"limits":[],"benchmarks":{"day1":null,"day29":null}}
+{"screen":"clear","goals":["get_stronger"],"experience":"new","equipment":["home_dumbbells","walk"],"days_per_week":3,"session_min":40,"units":"lb","height":null,"weight":null,"food":{"restrictions":[],"prep_day":"Sun","protein_mode":"grams","protein_target_g":null},"budget":{"amount":null,"period":"week","stores":[]},"wearable":"none","bedtime":"22:30","wake":"06:30","morning_messages":"on_change","leaderboard":false,"leaderboard_handle":null,"start_date":null,"limits":[],"benchmarks":{"day1":null,"day29":null}}
 ```
 
 `start_date` is the date of Day 1, set at hand-off. After each benchmark test, save the results to `benchmarks.day1` or `benchmarks.day29`:

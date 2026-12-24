@@ -18,7 +18,7 @@ Guides: `skills/wearables/devices/`.
 ## The challenge in one line
 30 days. Do your **Daily 3** (Move, Fuel, Recover). Test yourself on Day 1 and Day 29. Never miss twice. Share your grid on Day 30.
 
-See `challenge/outline.md`.
+See `challenge/outline.md`. Optional public leaderboard (opt-in): `docs/leaderboard.md`.
 
 ## Runs inside your Grok Bot
 GrokFit is not an app or a server. It is a set of instructions, skills and routines that your own Grok Bot runs, in the Grok Bot app. Use the Bot you already have, or make one just for GrokFit.
@@ -30,6 +30,7 @@ GrokFit is not an app or a server. It is a set of instructions, skills and routi
 - `routines/`: five routines (wearable keepalive, morning, daytime watch, evening, weekly recap), each a message you paste.
 - `skills/wearables/devices/whoop.py`: hardened Whoop OAuth helper (locked refresh, atomic token writes, clear auth-failure exit).
 - `challenge/`: the 30-day outline, benchmark tests, CSV log schema, share templates.
+- `scripts/leaderboard.py`: optional 30-Day Challenge leaderboard helper (see `docs/leaderboard.md`).
 - `TESTING.md`: a user-zero checklist for trying the kit end to end.
 
 ## Quick start: one message
