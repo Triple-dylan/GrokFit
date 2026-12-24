@@ -1,6 +1,6 @@
 # GrokFit 30-Day Challenge leaderboard (optional)
 
-Opt-in public leaderboard for the rolling 30-day challenge. Off by default. Works the same whether you clone from GitHub or Cursor Origin / Grok Build.
+Opt-in public leaderboard for the rolling 30-day challenge. Off by default. Works the same whether you clone from Cursor Origin / Grok Build or GitHub.
 
 ## Timeline
 - **Days 1 to 30:** rolling window. Daily pass / floor / miss ticks update streak and rank.
