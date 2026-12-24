@@ -39,7 +39,10 @@ Runs a few times during the day (around 11 AM, 2 PM and 5 PM) so a midday workou
 2. List activity since the last run; anything new and real gets the activity response, even if the daytime watch was quiet or offline.
 3. If any of Move, Fuel or Recover is unknown, ask one short question: "Daily 3 today? (all 3 / floor / which ones / missed)".
 4. Set the square: green if all 3 done, yellow if anything done, blank if nothing.
-5. Otherwise message only if: a streak or PR happened, they missed once (remind them: never miss twice, floor day counts), or tomorrow needs prep (benchmark day, gear, food, earlier bedtime).
+5. Leaderboard (opt-in only): if `data/leaderboard.json` exists, push today's result with `python3 scripts/leaderboard.py submit --date YYYY-MM-DD --status <pass|floor|miss>`. Map green to `pass`, yellow to `floor`, blank to `miss`. For `--weight-delta-lb`, use the change in the 7-day rolling weight average only (never a single weigh-in). Optionally pass `--workouts-count` for the week's scored sessions. Never send raw health metrics. Then run `python3 scripts/leaderboard.py status` when you need the day number:
+   - **Day 30:** congratulate them on finishing the 30-day rolling window; say they will appear in the Day 31 Completionists showcase tomorrow.
+   - **Day 31:** share their `/u/<handle>` link so they can post the finished grid on X and challenge friends. Ask once if they want to reset for a fresh 30-day rolling cycle on Day 32 (`python3 scripts/leaderboard.py reset` if yes).
+6. Otherwise message only if: a streak or PR happened, they missed once (remind them: never miss twice, floor day counts), or tomorrow needs prep (benchmark day, gear, food, earlier bedtime).
 
 ## Grid and streak
 - Grid: 6 squares per row from `square` (green 🟩, yellow 🟨, blank ⬜).
