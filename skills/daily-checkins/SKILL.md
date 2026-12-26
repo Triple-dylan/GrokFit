@@ -6,10 +6,10 @@ description: Use for the morning, daytime watch and evening routine runs, when t
 
 Silent by default, with one exception: real activity always gets a response. Never say "check-in".
 
-If the wearable connection fails on any run: retry once (Whoop: only through `whoop.py`, never by replaying the same single-use refresh token), then re-authorize immediately (`grokfit-wearables`, rule 6). Treat Whoop exit code 2 / `WHOOP AUTH FAILED: re-authorize` as the auth-failure signal. If you cannot complete login with the saved browser session, ask the user the same day. Never leave a broken connection sitting across multiple days. Never pause the run or make "reconnect" the whole message. Coach from `program.md` and ask one question about what they did.
+If the wearable connection fails on any run: retry once (Whoop: only through `whoop.py`, never by replaying the same single-use refresh token; Fitbit/Pixel: only through `fitbit.py`), then re-authorize immediately (`grokfit-wearables`, rule 6). Treat Whoop exit code 2 / `WHOOP AUTH FAILED: re-authorize` and Fitbit/Pixel exit code 2 / `FITBIT AUTH FAILED: re-authorize` as the auth-failure signals (Fitbit exit code 4 / account not linked: open Google Health app, then retry). If you cannot complete login with the saved browser session, ask the user the same day. Never leave a broken connection sitting across multiple days. Never pause the run or make "reconnect" the whole message. Coach from `program.md` and ask one question about what they did.
 
 ## Morning
-1. Whoop users: run `whoop.py --refresh` once before any multi-endpoint pull, then fetch paths one at a time with `whoop.py get` (`devices/whoop.md`). Get last night's data: wearable (`grokfit-wearables`, re-pull the last 3 days, scored records only) or the user's manual log. If a rescore changed a number you already reported, correct it.
+1. Whoop users: run `whoop.py --refresh` once before any multi-endpoint pull, then fetch paths one at a time with `whoop.py get` (`devices/whoop.md`). Fitbit or Pixel Watch users: run `fitbit.py --refresh` once, then sequential `fitbit.py get` / `map-day` (`devices/fitbit.md`). Get last night's data: wearable (`grokfit-wearables`, re-pull the last 3 days, scored records only) or the user's manual log. If a rescore changed a number you already reported, correct it.
 2. List everything since the last run: wearable workouts, strain or training load vs the 7-day average, steps, and anything the user said in chat. Real activity gets an activity response (below), always.
 3. Compare to 7-day and 28-day baselines.
 4. Decide today's session using the adjust rules in `grokfit-program-generator`.
@@ -28,14 +28,14 @@ Reply with today's session, its floor version, the day's focus, and Daily 3 stat
 
 ## Daytime watch
 Runs a few times during the day (around 11 AM, 2 PM and 5 PM) so a midday workout gets a same-day response instead of waiting for the evening.
-1. Check the connection first. Whoop: `whoop.py --refresh` once, then `get`. On failure, retry once (not with the same Whoop refresh token) then re-authorize immediately.
+1. Check the connection first. Whoop: `whoop.py --refresh` once, then `get`. Fitbit/Pixel: `fitbit.py --refresh` once, then `get` / `get-all`. On failure, retry once (Whoop: not with the same refresh token; Fitbit/Pixel: only through the helper) then re-authorize immediately.
 2. Pull workouts since the last run. Dedupe with `data/watch_seen.txt`: one line per workout ID already handled; skip those, append new ones.
 3. A new scored workout is meaningful if it is a lift, a sport, a ride or run, 20+ minutes, or notable strain (on Whoop, strain 6 or higher). For each meaningful workout, send the activity response, shaped around the rest of today and the next session given this morning's recovery.
 4. Also flag when the day's strain has run far past what recovery called for (for example recovery under 50 and strain already over 12): suggest how to close out the day.
 5. Otherwise end silently. Append to `sent_flags.txt` either way.
 
 ## Evening
-1. Whoop users: `whoop.py --refresh` once, then sequential `get` calls. Log the day to `data/log.csv` (columns in `challenge/log-schema.csv`) from wearable data plus anything the user reported.
+1. Whoop users: `whoop.py --refresh` once, then sequential `get` calls. Fitbit or Pixel Watch users: `fitbit.py --refresh` once, then sequential `get` / `map-day`. If `fitbit.py --status` shows `day6_warning=yes`, add one line asking them to reconnect before the 7-day Testing token expires. Log the day to `data/log.csv` (columns in `challenge/log-schema.csv`) from wearable data plus anything the user reported. Leave Fitbit `recovery_pct` blank.
 2. List activity since the last run; anything new and real gets the activity response, even if the daytime watch was quiet or offline.
 3. If any of Move, Fuel or Recover is unknown, ask one short question: "Daily 3 today? (all 3 / floor / which ones / missed)".
 4. Set the square: green if all 3 done, yellow if anything done, blank if nothing.

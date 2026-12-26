@@ -31,6 +31,17 @@ Run the kit end to end on your own Grok Bot before anyone else does. About 30 mi
 - [ ] Ask "pull my last 7 days". It should run `whoop.py --refresh` once first, then page through with sequential `whoop.py get` calls, skipping unscored days without guessing. Parallel refreshes are a bug.
 - [ ] Next morning: it still pulls data without asking you to reconnect (proves the refresh token works). Check `~/.grokfit/whoop/refresh.log` has a timestamped line and `tokens.json.prev` exists after a refresh.
 
+## 4b. Fitbit or Pixel Watch (when testing Fitbit/Pixel instead of, or in addition to, Whoop)
+- [ ] Before you start: Google Cloud project with Google Health API enabled, OAuth client (Testing, External), your email as a test user, and the three googlehealth readonly scopes. Sign in to the Google Health app on your phone first.
+- [ ] Onboarding lists Fitbit or Pixel Watch and says the one-line limit (Google Health via `fitbit.py`, re-sign-in every 7 days, no recovery %).
+- [ ] Every secret (Client ID, Client Secret, redirect URI, the returned address) goes through the **secure secret card**. If it ever asks in chat, that's a bug: don't paste, log it.
+- [ ] After you approve on Google and paste the redirect address, it runs `fitbit.py --exchange <code>`, then `fitbit.py --check-link` and `fitbit.py --status` (age/expiry and day6_warning only, no token values in chat), and shows last night's sleep hours, steps, HRV and resting HR when present. `recovery_pct` stays blank.
+- [ ] Spot-check those numbers against the Fitbit or Google Health app. Sleep uses minutes asleep (not time in bed).
+- [ ] Ask "pull my last 7 days". It should run `fitbit.py --refresh` once first, then page with sequential `fitbit.py get` / `get-all` / `map-day` (sleep/exercise page size capped at 25). Parallel refreshes are a bug.
+- [ ] Next morning: it still pulls without asking you to reconnect (proves access refresh works inside the 7-day window). Check `~/.grokfit/fitbit/refresh.log` and `tokens.json.prev`.
+- [ ] Simulate day 6: set `refresh_obtained_at` in tokens.json to 6 days ago. `fitbit.py --status` must show `day6_warning=yes`. Evening run adds one reconnect line.
+- [ ] Kill auth: overwrite the refresh token with junk, or set `refresh_obtained_at` to 8+ days ago. `fitbit.py --refresh` must print `FITBIT AUTH FAILED: re-authorize` and exit 2. Keepalive (`fitbit.py --health`) and morning must start re-auth the same day while still coaching.
+
 ## 5. Routines
 - [ ] It proposes all five in one message: wearable keepalive ~30 to 60 min before morning (default 6:30 AM), morning = wake + 45 min, daytime watch = 11 AM / 2 PM / 5 PM, evening = bedtime minus 2 h, weekly recap 6:00 PM daily.
 - [ ] **Settings > Bot > Timezone** is America/Chicago.

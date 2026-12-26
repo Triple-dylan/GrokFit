@@ -9,7 +9,7 @@ No wearable needed. Whoop, Oura, Fitbit, Pixel Watch and Apple Watch are support
 |---|---|---|
 | Whoop | Full | Needs your own free Whoop developer app (setup walks you through it). Use `whoop.py` for every refresh and pull so rotating refresh tokens stay healthy. |
 | Oura Ring | Full | Needs an active Oura Membership (Gen3 and newer). |
-| Fitbit or Pixel Watch | Works | Google makes personal apps sign in again every 7 days. Your Bot reminds you. |
+| Fitbit or Pixel Watch | Full | Google Health API v4 via `fitbit.py`. Personal apps re-sign in every 7 days; day-6 evening warning. No recovery %. |
 | Apple Watch | Works | Needs a paid iPhone app (Health Auto Export, about $7 a year). iOS can delay syncs. |
 | Anything else | Manual | A 10-second daily log, or an export file you drop in. |
 
@@ -29,6 +29,7 @@ GrokFit is not an app or a server. It is a set of instructions, skills and routi
 - `skills/`: six skills (onboarding, program generator, daily check-ins, nutrition and grocery, weekly recap, wearables).
 - `routines/`: five routines (wearable keepalive, morning, daytime watch, evening, weekly recap), each a message you paste.
 - `skills/wearables/devices/whoop.py`: hardened Whoop OAuth helper (locked refresh, atomic token writes, clear auth-failure exit).
+- `skills/wearables/devices/fitbit.py`: hardened Fitbit / Pixel Watch helper for Google Health API v4 (locked refresh, 7-day Testing clock, pagination/backoff, clear auth-failure exit).
 - `challenge/`: the 30-day outline, benchmark tests, CSV log schema, share templates.
 - `TESTING.md`: a user-zero checklist for trying the kit end to end.
 
