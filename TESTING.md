@@ -31,6 +31,16 @@ Run the kit end to end on your own Grok Bot before anyone else does. About 30 mi
 - [ ] Ask "pull my last 7 days". It should run `whoop.py --refresh` once first, then page through with sequential `whoop.py get` calls, skipping unscored days without guessing. Parallel refreshes are a bug.
 - [ ] Next morning: it still pulls data without asking you to reconnect (proves the refresh token works). Check `~/.grokfit/whoop/refresh.log` has a timestamped line and `tokens.json.prev` exists after a refresh.
 
+## 4b. Garmin (when testing Garmin instead of, or in addition to, Whoop)
+- [ ] Before you start: create a Personal API key at connect.garmin.com Settings > Personal API Key (1-year expiry is fine). Copy it once; you cannot view it again.
+- [ ] Onboarding lists Garmin and says the one-line limit (Personal API key expiry; Body Battery stands in for recovery).
+- [ ] Every secret (Personal API key, optional expiry date) goes through the **secure secret card**. A Garmin password asked in chat is a bug.
+- [ ] After the key is saved, it runs `garmin.py --refresh`, confirms with `garmin.py --status` (age/expiry only, no token or key values in chat), and shows last night's sleep hours, Body Battery as `recovery_pct`, HRV and resting HR.
+- [ ] Spot-check those numbers against Garmin Connect. Confirm it did **not** invent Training Readiness (Personal API does not expose it).
+- [ ] Ask "pull my last 7 days". It should run `garmin.py --refresh` once first, then sequential `garmin.py get` calls. Parallel bearer exchanges are a bug.
+- [ ] Next morning: it still pulls without asking for a new key (proves the 24-hour bearer re-exchange from the saved API key works). Check `~/.grokfit/garmin/refresh.log` and `tokens.json.prev`.
+- [ ] Kill auth: overwrite `client.json` api_key with junk. `garmin.py --refresh` must print `GARMIN AUTH FAILED: re-authorize` and exit 2. Keepalive and morning must re-ask for a new key via the secure secret card the same day while still coaching.
+
 ## 5. Routines
 - [ ] It proposes all five in one message: wearable keepalive ~30 to 60 min before morning (default 6:30 AM), morning = wake + 45 min, daytime watch = 11 AM / 2 PM / 5 PM, evening = bedtime minus 2 h, weekly recap 6:00 PM daily.
 - [ ] **Settings > Bot > Timezone** is America/Chicago.

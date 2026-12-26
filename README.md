@@ -2,7 +2,7 @@
 
 An open-source kit that turns your Grok Bot into a 30-day coach: it writes your plan, tracks your trends, and stays quiet unless something matters. Built around the **GrokFit 30 challenge** (#GrokFit30).
 
-No wearable needed. Whoop, Oura, Fitbit, Pixel Watch and Apple Watch are supported; everything else works from a 10-second daily log.
+No wearable needed. Whoop, Oura, Fitbit, Pixel Watch, Apple Watch and Garmin are supported; everything else works from a 10-second daily log.
 
 ## Wearable support
 | Device | Support | Know before you start |
@@ -11,6 +11,7 @@ No wearable needed. Whoop, Oura, Fitbit, Pixel Watch and Apple Watch are support
 | Oura Ring | Full | Needs an active Oura Membership (Gen3 and newer). |
 | Fitbit or Pixel Watch | Works | Google makes personal apps sign in again every 7 days. Your Bot reminds you. |
 | Apple Watch | Works | Needs a paid iPhone app (Health Auto Export, about $7 a year). iOS can delay syncs. |
+| Garmin | Full | Needs a free Garmin Connect Personal API key (setup walks you through it). Use `garmin.py` for every token exchange and pull. Business Health API is not for individuals. |
 | Anything else | Manual | A 10-second daily log, or an export file you drop in. |
 
 Guides: `skills/wearables/devices/`.
@@ -29,6 +30,7 @@ GrokFit is not an app or a server. It is a set of instructions, skills and routi
 - `skills/`: six skills (onboarding, program generator, daily check-ins, nutrition and grocery, weekly recap, wearables).
 - `routines/`: five routines (wearable keepalive, morning, daytime watch, evening, weekly recap), each a message you paste.
 - `skills/wearables/devices/whoop.py`: hardened Whoop OAuth helper (locked refresh, atomic token writes, clear auth-failure exit).
+- `skills/wearables/devices/garmin.py`: hardened Garmin Personal API helper (locked bearer exchange, atomic token writes, clear auth-failure exit).
 - `challenge/`: the 30-day outline, benchmark tests, CSV log schema, share templates.
 - `TESTING.md`: a user-zero checklist for trying the kit end to end.
 
