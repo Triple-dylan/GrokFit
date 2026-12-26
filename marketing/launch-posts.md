@@ -13,7 +13,7 @@ Free and open source. Starting #GrokFit30 today. Who's in?
 Paste this into your Grok Bot:
 "Set up GrokFit from https://github.com/Triple-dylan/grokfit and onboard me."
 
-No extra app. Whoop optional. Not medical advice.
+No extra app. Wearable optional (Whoop, Oura, Fitbit, Apple Watch, Garmin). Not medical advice.
 
 ## X: Day 1 (post with your own benchmarks)
 Day 1 of #GrokFit30.
@@ -38,7 +38,7 @@ Use the Day 30 template in `challenge/day30-share-template.md`.
 ## LinkedIn
 I built GrokFit, a free, open-source kit that turns your Grok Bot into a personal coach, and I'm using it to run a 30-day challenge in public.
 
-Setup is one message: give your Grok Bot the repo link and it sets itself up and onboards you. It runs a quick safety screen, asks your goals, equipment and schedule, and writes a 30-day strength, zone 2 and mobility plan. It can read a Whoop, or a 10-second daily log. If you give it a grocery budget, it builds a meal-prep list to fit.
+Setup is one message: give your Grok Bot the repo link and it sets itself up and onboards you. It runs a quick safety screen, asks your goals, equipment and schedule, and writes a 30-day strength, zone 2 and mobility plan. It can read a Whoop, Oura, Fitbit, Apple Watch or Garmin, or a 10-second daily log. If you give it a grocery budget, it builds a meal-prep list to fit.
 
 The challenge is simple on purpose: three things a day (move, fuel, recover), a 10-minute floor version for bad days, and one rule: never miss twice. Benchmarks on Day 1 and Day 29, so the results are numbers, not vibes.
 

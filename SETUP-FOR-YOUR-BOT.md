@@ -24,7 +24,7 @@ Run `grokfit-onboarding`, then `grokfit-program-generator`. This includes the sa
 
 ## 6. Create the routines
 Use the message in each file in `routines/` as the routine definition. Set the times from their profile:
-- `GrokFit wearable keepalive`: 30 to 60 minutes before the morning run (default 6:30 AM). Silent when healthy; starts re-auth immediately on Whoop auth failure.
+- `GrokFit wearable keepalive`: 30 to 60 minutes before the morning run (default 6:30 AM). Silent when healthy; starts re-auth immediately on Whoop or Garmin auth failure.
 - `GrokFit morning`: 45 minutes after their wake time.
 - `GrokFit daytime watch`: 11:00 AM, 2:00 PM and 5:00 PM (it only speaks when it finds a new workout).
 - `GrokFit evening`: 2 hours before their bedtime target.
@@ -32,9 +32,9 @@ Use the message in each file in `routines/` as the routine definition. Set the t
 Confirm all five in one message before saving. Remind them to check **Settings > Bot > Timezone**.
 
 ## 7. Wearable
-Before connecting, tell them their device's limit in one line: Oura needs an active Oura Membership; Fitbit and Pixel Watch need a quick re-sign-in every 7 days; Apple Watch needs the paid Health Auto Export iPhone app and syncs can lag. Whoop needs its free developer app, and GrokFit uses the hardened `skills/wearables/devices/whoop.py` helper so refresh tokens are not killed by parallel pulls. Prefer zero local OAuth maintenance? Mention they can also check the plugin marketplace for a managed wearable connector (for example Memory.fit). If they decline, use manual logging.
+Before connecting, tell them their device's limit in one line: Oura needs an active Oura Membership; Fitbit and Pixel Watch need a quick re-sign-in every 7 days; Apple Watch needs the paid Health Auto Export iPhone app and syncs can lag; Garmin needs a free Connect Personal API key (it expires on the schedule they choose; Body Battery stands in for recovery). Whoop needs its free developer app, and GrokFit uses the hardened `skills/wearables/devices/whoop.py` helper so refresh tokens are not killed by parallel pulls. Garmin uses `skills/wearables/devices/garmin.py` the same way for Personal API bearer exchange. Prefer zero local OAuth maintenance? Mention they can also check the plugin marketplace for a managed wearable connector (for example Memory.fit). If they decline, use manual logging.
 
-If they picked a wearable, offer to connect it now with `grokfit-wearables`, which routes to the guide in `skills/wearables/devices/` (Whoop, Oura, Fitbit or Pixel Watch, Apple Watch). Walk them through its "For you" steps one at a time. For Whoop: after the redirect address is saved, run `whoop.py --exchange <code>`, confirm with `whoop.py --status`, and tell them every morning/evening/watch pull should start with one sequential `whoop.py --refresh`. Never ask for keys, secrets or codes in chat; use the secure secret card. If they would rather skip it, use manual logging. They can connect later by saying "connect my wearable".
+If they picked a wearable, offer to connect it now with `grokfit-wearables`, which routes to the guide in `skills/wearables/devices/` (Whoop, Oura, Fitbit or Pixel Watch, Apple Watch, Garmin). Walk them through its "For you" steps one at a time. For Whoop: after the redirect address is saved, run `whoop.py --exchange <code>`, confirm with `whoop.py --status`, and tell them every morning/evening/watch pull should start with one sequential `whoop.py --refresh`. For Garmin: after the Personal API key is saved to `~/.grokfit/garmin/client.json`, run `garmin.py --refresh`, confirm with `garmin.py --status`, and tell them every morning/evening/watch pull should start with one sequential `garmin.py --refresh`. Never ask for keys, secrets or codes in chat; use the secure secret card. If they would rather skip it, use manual logging. They can connect later by saying "connect my wearable".
 
 ## 8. Hand off
 Tell them, in 2 to 3 sentences: Day 1 (benchmark test) is tomorrow unless they want today, their Daily 3, and that they can say "today" any time. Save the date of Day 1 as `start_date` in `profile.json`; every challenge day is counted from it.
