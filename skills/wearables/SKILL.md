@@ -8,7 +8,7 @@ Pick the guide for the user's device and walk them through its "For you" steps o
 - Whoop: `devices/whoop.md` (solid, own developer app; use the hardened `devices/whoop.py` helper for every refresh and pull)
 - Oura: `devices/oura.md` (solid, own OAuth app, needs an active Oura Membership)
 - Fitbit or Pixel Watch: `devices/fitbit.md` (works, but Google makes a personal app sign in again every 7 days)
-- Apple Watch: `devices/apple-health.md` (no Apple cloud API; uses a paid iPhone export app)
+- Apple Watch: `devices/apple-health.md` (native iOS Apple Health on Grok Bot; free. Unattended routines may miss overnight data until the user checks in)
 - Anything else: check Connect apps for a connector first. Otherwise the user drops in an export file and you read it, or use manual logging.
 
 Want zero local OAuth token maintenance? Check the plugin marketplace for a managed wearable connector (for example Memory.fit) as an alternative to direct device OAuth.

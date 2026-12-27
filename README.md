@@ -10,7 +10,7 @@ No wearable needed. Whoop, Oura, Fitbit, Pixel Watch and Apple Watch are support
 | Whoop | Full | Needs your own free Whoop developer app (setup walks you through it). Use `whoop.py` for every refresh and pull so rotating refresh tokens stay healthy. |
 | Oura Ring | Full | Needs an active Oura Membership (Gen3 and newer). |
 | Fitbit or Pixel Watch | Works | Google makes personal apps sign in again every 7 days. Your Bot reminds you. |
-| Apple Watch | Works | Needs a paid iPhone app (Health Auto Export, about $7 a year). iOS can delay syncs. |
+| Apple Watch | Works | Free on iOS Grok Bot via native Apple Health. Unattended morning pulls can miss overnight data until you check in. Optional paid webhook app only if you want background syncs. |
 | Anything else | Manual | A 10-second daily log, or an export file you drop in. |
 
 Guides: `skills/wearables/devices/`.
